@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Oyun Yorum Sitesi</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background-color: #f3f3f3; }
+    .oyun { background: white; padding: 15px; margin: 10px auto; border-radius: 10px; max-width: 500px; }
+    .puan { font-size: 20px; color: orange; }
+    textarea { width: 100%; height: 60px; margin-top: 10px; }
+    button { padding: 5px 10px; margin-top: 5px; }
+    .yorumlar { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Oyun Yorum Sitesi</h1>
+
+  <div class="oyun">
+    <h2>Minecraft</h2>
+    <p class="puan">Puan: <span id="puan">0</span>/5</p>
+    <input type="number" id="oy" min="1" max="5" placeholder="1-5 arası puan">
+    <button onclick="puanVer()">Puan Ver</button>
+
+    <h3>Yorum Yap:</h3>
+    <textarea id="yorumInput" placeholder="Yorum yaz..."></textarea>
+    <button onclick="yorumYap()">Gönder</button>
+
+    <div class="yorumlar" id="yorumlar"></div>
+  </div>
+
+  <script>
+    let toplamPuan = 0;
+    let oySayisi = 0;
+
+    function puanVer() {
+      let puan = parseInt(document.getElementById("oy").value);
+      if (puan >= 1 && puan <= 5) {
+        toplamPuan += puan;
+        oySayisi++;
+        document.getElementById("puan").textContent = (toplamPuan / oySayisi).toFixed(1);
+      } else {
+        alert("1 ile 5 arasında puan ver!");
+      }
+    }
+
+    function yorumYap() {
+      const yorum = document.getElementById("yorumInput").value;
+      if (yorum.length > 0) {
+        const yeniYorum = document.createElement("p");
+        yeniYorum.textContent = yorum;
+        document.getElementById("yorumlar").appendChild(yeniYorum);
+        document.getElementById("yorumInput").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
